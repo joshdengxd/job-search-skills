@@ -20,9 +20,10 @@ Gate the posting. Tailor from verified facts. Let a fresh agent audit the result
 Most AI resume tools optimize for volume and invent claims. This pipeline optimizes for **truth and fit**:
 
 - **One verified master resume** is the only fact source. Tailoring can reorder and trim, never add.
-- **The producer never grades its own work.** Every quality gate runs in a brand-new subagent context.
+- **The producer never grades its own work.** Every quality gate runs in a brand-new subagent context, or in a script. Whatever scripts and fresh agents can verify is verified that way; reading every draft by hand is optional, not a required stage.
 - **Hard requirements are checked first.** A failed gate stops the job before any effort is spent.
 - **Nothing is submitted automatically.** The pipeline stops at a human.
+- **Two ways to run it.** Unattended (for example a scheduled scan), only scripts and fresh agents decide. Step by step, you also review each result by hand, on top of the same gates. Either way, submit is yours.
 
 ## The pipeline
 
@@ -66,7 +67,7 @@ Each folder in `skills/` is self-contained: `SKILL.md` plus its own scripts and 
 2. **Producer is not the checker.** A new context per gate removes inherited bias.
 3. **Mechanical first, judgment second.** Scripts catch what is checkable; rubrics judge density, relevance and a ten-second scan.
 4. **Bounded loops.** Two or three fix rounds, then a human decides.
-5. **Human on the irreversible step.** No auto-submit, no scraping, no mass messaging.
+5. **Machines verify what they can; a person takes the irreversible step.** Scripts and fresh agents check everything that is checkable. Pressing submit cannot be undone, so it stays human in every mode: no auto-submit, no scraping, no mass messaging.
 
 ## Install
 
