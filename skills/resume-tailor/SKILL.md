@@ -21,6 +21,13 @@ Master is a fact bank, not a submission copy: do NOT paste it. Cut hard: most re
 - Mirror the JD's terminology ONLY where the facts already support it (e.g. did SSR with Next.js/Node -> "server-side rendering").
 - Rewrite the summary to the target role, using only verified facts.
 
+## Summary rules (learned from repeated audit failures)
+- Attach years to the career, never to a technology: "N years in software; works in X, Y and Z". Check the facts file for when each technology actually started.
+- Max 3 RENDERED lines and no one-word orphan: after exporting the PDF, extract the text and count; shorten and rebuild if needed.
+- Do not copy usage-frequency or scope wording ("daily", "led", "built" for "took part in") from the JD or an older tailored resume; use only what the facts file literally supports.
+- When starting from an earlier tailored resume, re-check it against these rules; do not assume it was already clean.
+- After ANY edit: rebuild the PDF, rerun the fact check, then a NEW auditor (and a new `ats-check` run).
+
 ## Forbidden
 - Adding skills, tools, metrics, titles, dates, employers or responsibilities not in the master. A JD requirement with no evidence goes in the changelog as **Missing**, never into the resume.
 - Inflating seniority; changing job titles.

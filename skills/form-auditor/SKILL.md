@@ -27,7 +27,13 @@ Purpose: catch wrong or unsupported answers (wrong dropdown option, wrong yes/no
 6. Pay: follows the project's pay rule (e.g. midpoint of posted range) and currency.
 7. Required fields: none empty; no validation errors visible; consent/agreement boxes only ticked if the user approved ticking them.
 8. Hidden/extra items: unexpected fields added since the form was read, conditional fields that appeared after answers.
-9. Anything that looks wrong but is not covered by the sheet = UNSURE -> report to the user, do not guess.
+9. Multi-step / iframe forms: earlier steps may be unreadable from the current page (page text can be empty because the form lives in an iframe; read-only DOM reads of the iframe text are allowed, but never click step buttons, Previous or Next). List every unreadable item as UNVERIFIABLE and tell the caller what the user should eyeball. Never mark an unread step PASS.
+10. Carried-over data: forms that reuse a saved profile or a previous application (account profiles, resume imports) can carry an OLD resume, old contact data or old answers. Verify the attached resume's filename/date and flag anything that predates this application. A resume "import" can also overwrite already-entered fields (case, blanks): re-read them after any import.
+11. Ambiguous buttons: a button labelled "Submit" on a middle step may be "next" or the final submit. The auditor states which it is from the step list and says what is unproven; the caller must not press it until the user agrees.
+12. Anything that looks wrong but is not covered by the sheet = UNSURE -> report to the user, do not guess.
+
+## Stops (never bypass)
+Human-verification steps (CAPTCHA, "confirm you are human", emailed codes) and password / account-creation steps belong to the user. The auditor and the filler stop and report; no clicking "Skip", no workarounds. A verification step that renders nothing is a site bug: report it, offer retry (reload, other browser, later) or drop.
 
 ## Output (concise)
 `VERDICT: PASS | FAIL` then a table: field | expected | actual | status. List FAIL/UNSURE items first with the fix to apply. Do not include praise.
